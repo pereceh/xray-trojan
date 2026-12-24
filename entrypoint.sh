@@ -1,7 +1,7 @@
 #!/bin/sh
 PORT="${PORT:-8080}"
 UUID="${VLESS_UUID:-00000000-0000-0000-0000-000000000000}"
-WS_PATH="${WS_PATH:-/vless}"
+WS_PATH="/vless"
 cat > /tmp/config.json <<JSON
 {
   "log": {"loglevel": "warning"},
