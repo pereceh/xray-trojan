@@ -1,16 +1,17 @@
 #!/bin/sh
 PORT="${PORT:-8080}"
-PASSWORD="${TROJAN_PASSWORD:-changeme}"
-WS_PATH="${WS_PATH:-/trojan}"
+UUID="${VLESS_UUID:-00000000-0000-0000-0000-000000000000}"
+WS_PATH="${WS_PATH:-/vless}"
 cat > /tmp/config.json <<JSON
 {
   "log": {"loglevel": "warning"},
   "inbounds": [
     {
       "port": ${PORT},
-      "protocol": "trojan",
+      "protocol": "vless",
       "settings": {
-        "clients": [{"password": "${PASSWORD}"}],
+        "clients": [{"id": "${UUID}"}],
+        "decryption": "none",
         "fallbacks": [{"dest": 18080}]
       },
       "streamSettings": {"network": "ws", "wsSettings": {"path": "${WS_PATH}"}}
